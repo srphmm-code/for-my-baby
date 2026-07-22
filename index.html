@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>for my baby ryll 💙</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #cff4fc 0%, #e0f2fe 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      touch-action: manipulation;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    /* Enforces a clean 1:1 square ratio for the cat images */
+    .img-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      border-radius: 1.25rem;
+      background-color: #cff4fc;
+    }
+
+    .img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Fixed starting position area for both buttons */
+    #button-area {
+      position: relative;
+      width: 100%;
+      height: 60px;
+      margin-top: 1.25rem;
+    }
+
+    .decision-btn {
+      position: absolute;
+      width: 105px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: transform 0.15s ease-out;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #yes-btn {
+      left: calc(50% - 115px);
+    }
+
+    #no-btn {
+      left: calc(50% + 10px);
+      background-color: #ef4444;
+      color: white;
+      z-index: 20;
+    }
+
+    /* Expanded 3D Scene container for the heart */
+    #heart-3d-scene {
+      width: 100%;
+      height: 280px;
+      perspective: 700px;
+      -webkit-perspective: 700px;
+      position: relative;
+      margin-top: 0.5rem;
+    }
+    
+    #heart-pivot {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      animation: rotateHeart 10s linear infinite;
+    }
+
+    .heart-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      font-size: 12px;
+      font-weight: 800;
+      color: #0891b2; /* Cyan theme color */
+      text-shadow: 0 0 5px rgba(6, 182, 212, 0.6);
+      white-space: nowrap;
+      user-select: none;
+      -webkit-user-select: none;
+      pointer-events: none;
+    }
+
+    @keyframes rotateHeart {
+      0% {
+        transform: rotateY(0deg) rotateX(12deg);
+      }
+      100% {
+        transform: rotateY(360deg) rotateX(12deg);
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+  <!-- Main Question Card -->
+  <div id="ask-card" class="glass p-6 rounded-3xl shadow-2xl text-center w-full max-w-sm transition-all duration-300">
+    
+    <div class="img-box mb-5 border-4 border-cyan-100 shadow-sm">
+      <img src="cat sorry.jpg" alt="Cat Sorry">
+    </div>
+
+    <h1 class="text-2xl font-extrabold text-gray-900 mb-1">baby :<< </h1>
+    <p class="text-gray-700 text-base font-medium"> will you please forgive me?</p>
+
+    <!-- Buttons lined up side-by-side -->
+    <div id="button-area">
+      <button id="yes-btn" class="decision-btn bg-cyan-500 text-white shadow-lg active:scale-95 hover:bg-cyan-600">yes</button>
+      <button id="no-btn" class="decision-btn shadow-md">no</button>
+    </div>
+  </div>
+
+  <!-- Success Card -->
+  <div id="success-card" class="glass p-6 rounded-3xl shadow-2xl text-center w-full max-w-sm hidden opacity-0 transition-all duration-500 scale-95">
+    
+    <div class="img-box mb-4 border-4 border-cyan-100 shadow-sm">
+      <img src="cat kiss.jpg" alt="Cat Kiss">
+    </div>
+
+    <h2 class="text-2xl font-bold text-gray-900 mb-1">yehhheyyy! thank you, my baby! i missed you so muchhh !💙</h2>
+    <p class="text-gray-600 text-sm mb-2">i love you so much and i'm so grateful for you, MWAAAAA!!</p>
+
+    <!-- 3D Heart Visual -->
+    <div id="heart-3d-scene">
+      <div id="heart-pivot"></div>
+    </div>
+  </div>
+
+  <script>
+    const askCard = document.getElementById('ask-card');
+    const successCard = document.getElementById('success-card');
+    const noBtn = document.getElementById('no-btn');
+    const yesBtn = document.getElementById('yes-btn');
+    const heartPivot = document.getElementById('heart-pivot');
+
+    // --- 1. Dodging "No" Button Logic (Touch & Mouse Support) ---
+    function dodgeNoButton(e) {
+      if (e) e.preventDefault();
+
+      const cardRect = askCard.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const padding = 15;
+      const maxX = (cardRect.width / 2) - (btnRect.width / 2) - padding;
+      const maxY = (cardRect.height / 2) - (btnRect.height / 2) - padding;
+
+      // Random position inside card bounds
+      const randomX = (Math.random() * (maxX * 2)) - maxX;
+      const randomY = (Math.random() * (maxY * 2)) - maxY;
+
+      noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+    }
+
+    noBtn.addEventListener('mouseenter', dodgeNoButton);
+    noBtn.addEventListener('touchstart', dodgeNoButton, { passive: false });
+    noBtn.addEventListener('click', dodgeNoButton);
+
+
+    // --- 2. Mobile-Optimized 3D Heart Generator ---
+    function generate3DHeart() {
+      heartPivot.innerHTML = ''; 
+      const points = 75; 
+      const layers = 3;  
+
+      for (let layer = 0; layer < layers; layer++) {
+        const zOffset = (layer - 1) * 30; 
+        const scale = 1 - Math.abs(layer - 1) * 0.18;
+
+        for (let i = 0; i < points; i++) {
+          const t = (i / points) * (2 * Math.PI);
+          
+          const rawX = 16 * Math.pow(Math.sin(t), 3);
+          const rawY = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+
+          const x = rawX * 4.8 * scale; 
+          const y = rawY * 4.8 * scale;
+
+          const textEl = document.createElement('div');
+          textEl.className = 'heart-text';
+          textEl.innerText = 'I love you';
+          
+          textEl.style.transform = `translate3d(${x}px, ${y}px, ${zOffset}px) translate(-50%, -50%)`;
+          
+          heartPivot.appendChild(textEl);
+        }
+      }
+    }
+
+
+    // --- 3. Card Transition ---
+    yesBtn.addEventListener('click', () => {
+      askCard.style.opacity = '0';
+      askCard.style.transform = 'scale(0.95)';
+      
+      setTimeout(() => {
+        askCard.classList.add('hidden');
+        successCard.classList.remove('hidden');
+        
+        generate3DHeart();
+
+        setTimeout(() => {
+          successCard.classList.remove('opacity-0', 'scale-95');
+          successCard.classList.add('opacity-100', 'scale-100');
+        }, 50);
+      }, 300);
+    });
+  </script>
+</body>
+</html>
