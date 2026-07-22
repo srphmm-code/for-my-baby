@@ -211,8 +211,10 @@
     function dodgeNoButton(e) {
       if (e) e.preventDefault();
 
-      // Start the music if he tries to tap the "No" button
-      startSadMusic();
+      // Ensure sad music plays if it hasn't started yet
+      if (sadMusic && sadMusic.paused) {
+        sadMusic.play().catch(err => console.log('Playback error:', err));
+      }
 
       const cardRect = askCard.getBoundingClientRect();
       const btnRect = noBtn.getBoundingClientRect();
